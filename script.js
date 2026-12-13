@@ -1,91 +1,28 @@
-/* 住吉武道館 — 剣道・なぎなた 共通スクリプト (2026-12) */
-(() => {
-  const common = {
-    ja: {
-      logoMain: '住吉武道館',
-      schedulePlace: '<strong>場所：</strong>住吉武道館　大阪市住吉区住吉2-9-89',
-      scheduleStation: '<strong>最寄駅：</strong>南海本線「住吉大社駅」から徒歩5分',
-      belongingsTitle: '持ち物',
-      belonging2: '飲み物、タオル',
-      belonging3: '替えのTシャツ（必要に応じて）',
-      contactTitle: '体験・お問い合わせ',
-      contactLead: '見学・体験のお申し込みやご質問は、下記よりお気軽にご連絡ください。',
-      contactName: '住吉武道館',
-      contactAddressBlock: '〒558-0045<br>大阪市住吉区住吉2-9-89',
-      telLabel: 'お電話',
-      emailLabel: 'メール',
-      officialSiteLabel: '公式HP',
-      hoursLabel: '営業時間',
-      hoursText: '9:00〜20:00（月〜土）<br>9:00〜17:00（日・祝）<br>毎週火曜日休館日',
-      ctaTrial: '見学・体験を申し込む',
-      ctaSchedule: '稽古日を見る',
-      factDayLabel: '稽古日',
-      factDay: '毎週土曜日',
-      factAccessLabel: 'アクセス',
-      factAccess: '住吉大社駅から',
-      factWalk: '徒歩5分',
-      dialDay: '土',
-      mapLink: '地図で場所を見る',
-      siblingKicker: '同じ住吉武道館で',
-      dockTel: '電話する',
-      dockTrial: '見学・体験',
-      seal: '初心者<br>歓迎',
-      ctaAsk: '料金について問い合わせる'
-    },
-    en: {
-      logoMain: 'Sumiyoshi Budokan',
-      schedulePlace: '<strong>Place:</strong> Sumiyoshi Budokan, 2-9-89 Sumiyoshi, Sumiyoshi-ku, Osaka',
-      scheduleStation: '<strong>Nearest station:</strong> 5-minute walk from Sumiyoshi Taisha Station on the Nankai Main Line',
-      belongingsTitle: 'What to Bring',
-      belonging2: 'Drink and towel',
-      belonging3: 'Spare T-shirt, if needed',
-      contactTitle: 'Trial & Contact',
-      contactLead: 'For trial lessons, visits, or questions, please contact us using the information below.',
-      contactName: 'Sumiyoshi Budokan',
-      contactAddressBlock: '2-9-89 Sumiyoshi, Sumiyoshi-ku, Osaka 558-0045',
-      telLabel: 'Phone',
-      emailLabel: 'Email',
-      officialSiteLabel: 'Official Website',
-      hoursLabel: 'Hours',
-      hoursText: '9:00-20:00 (Mon-Sat)<br>9:00-17:00 (Sun and holidays)<br>Closed every Tuesday',
-      ctaTrial: 'Book a visit or trial',
-      ctaSchedule: 'See the schedule',
-      factDayLabel: 'Practice',
-      factDay: 'Every Saturday',
-      factAccessLabel: 'Access',
-      factAccess: 'From Sumiyoshi Taisha Sta.',
-      factWalk: '5 min walk',
-      dialDay: 'SAT',
-      mapLink: 'Open in Maps',
-      siblingKicker: 'Also at Sumiyoshi Budokan',
-      dockTel: 'Call',
-      dockTrial: 'Visit or trial',
-      seal: 'Beginners welcome',
-      ctaAsk: 'Ask about fees'
-    }
-  };
-
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.classList.add('js-ready');
+  const header = document.querySelector('.site-header');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const menuToggleLabel = document.querySelector('.menu-toggle-label');
+  const menuCloseText = document.querySelector('.menu-close-text');
+  const nav = document.getElementById('site-nav');
+  const langToggle = document.querySelector('[data-lang-toggle]');
+  const page = document.body.dataset.page || 'kendo';
   const translations = {
     kendo: {
       ja: {
         title: '住吉武道館｜大人の剣道教室',
+        logoMain: '住吉武道館',
         navAbout: '教室について',
         navFeatures: '教室の特徴',
         navSchedule: '稽古日・場所',
         navPricing: '料金',
         navContact: '体験・お問い合わせ',
-        heroEyebrow: '住吉武道館 ・ 剣道',
-        heroTitle: '大人の|剣道教室',
+        heroTitle: '大人の剣道教室',
         heroTagline: '大人のための、心と体を整える剣道。',
         heroText: '休日のリフレッシュや、しばらく離れていた方の再開にも。<br>住吉の静かな空間で、あらためて自分と向き合う時間を過ごしてみませんか。',
         heroImageAlt: '住吉武道館 大人の剣道教室の集合写真',
-        factFeeLabel: '月謝',
-        factFee: '円／月（税込）',
         aboutTitle: '教室について',
         aboutLead: '一人ひとりの目的や体力に合わせて、無理のないペースで稽古を行います。<br>剣道を通して、姿勢・呼吸・心の持ち方を少しずつ整えていくことを大切にしています。',
-        pillar1: '姿勢',
-        pillar2: '呼吸',
-        pillar3: '心',
         featuresTitle: '教室の特徴',
         badge1: '初心者歓迎',
         badge2: '幅広い年代が参加',
@@ -93,37 +30,41 @@
         featuresLead: 'それぞれの経験や状態に応じて、内容を調整しながら指導を行います。<br>初めての方も、安心してご参加いただけます。',
         scheduleTitle: '稽古日時・場所',
         scheduleDate: '<strong>日時：</strong>毎週土曜日 11:30〜13:00',
+        schedulePlace: '<strong>場所：</strong>住吉武道館　大阪市住吉区住吉2-9-89',
+        scheduleStation: '<strong>最寄駅：</strong>南海本線「住吉大社駅」から徒歩5分',
+        belongingsTitle: '持ち物',
         belonging1: '剣道着・袴（お持ちの方）',
+        belonging2: '飲み物、タオル',
+        belonging3: '替えのTシャツ（必要に応じて）',
         belonging4: '防具一式（お持ちの方のみ）',
         pricingTitle: '料金のご案内',
-        priceLabel: '月額',
-        priceUnit: '円',
         pricingLead: '月額4,400円（税込）',
         pricingNote: '※入会金、保険料、防具購入の目安などは、お問い合わせ時にご案内いたします。',
+        contactTitle: '体験・お問い合わせ',
+        contactLead: '見学・体験のお申し込みやご質問は、下記よりお気軽にご連絡ください。',
+        contactName: '住吉武道館',
+        contactAddressBlock: '〒558-0045<br>大阪市住吉区住吉2-9-89',
+        emailLabel: 'メール',
+        officialSiteLabel: '公式HP',
+        hoursLabel: '営業時間',
+        hoursText: '9:00〜20:00（月〜土）<br>9:00〜17:00（日・祝）<br>毎週火曜日休館日',
         relatedLink: '子供と大人のなぎなた教室はこちら',
-        siblingMeta: '毎週土曜日 13:00〜15:00',
-        footerText: '住吉武道館 大人の剣道教室. All rights reserved.',
-        ticker: ['初心者歓迎', '幅広い年代が参加', '再開の方も歓迎', '毎週土曜日 11:30–13:00', '住吉大社駅から徒歩5分']
+        footerText: '住吉武道館 大人の剣道教室. All rights reserved.'
       },
       en: {
         title: 'Sumiyoshi Budokan | Adult Kendo Class',
+        logoMain: 'Sumiyoshi Budokan',
         navAbout: 'About',
         navFeatures: 'Features',
         navSchedule: 'Schedule & Place',
         navPricing: 'Fees',
         navContact: 'Trial & Contact',
-        heroEyebrow: 'Sumiyoshi Budokan · Kendo',
         heroTitle: 'Adult Kendo Class',
         heroTagline: 'Kendo for adults, to steady both body and mind.',
         heroText: 'A class for refreshing your weekend or returning to kendo after time away.<br>Spend time facing yourself again in the calm atmosphere of Sumiyoshi.',
         heroImageAlt: 'Group photo of Sumiyoshi Budokan adult kendo class',
-        factFeeLabel: 'Monthly fee',
-        factFee: ' yen / month (tax incl.)',
         aboutTitle: 'About',
         aboutLead: 'Practice is adjusted to each person’s goals and physical condition at a comfortable pace.<br>Through kendo, we value gradually developing posture, breathing, and a steady mindset.',
-        pillar1: 'Posture',
-        pillar2: 'Breathing',
-        pillar3: 'Mindset',
         featuresTitle: 'Class Features',
         badge1: 'Beginners welcome',
         badge2: 'A wide range of ages',
@@ -131,168 +72,51 @@
         featuresLead: 'Instruction is adjusted according to each participant’s experience and condition.<br>First-time participants can join with confidence.',
         scheduleTitle: 'Schedule & Place',
         scheduleDate: '<strong>Date:</strong> Every Saturday, 11:30-13:00',
+        schedulePlace: '<strong>Place:</strong> Sumiyoshi Budokan, 2-9-89 Sumiyoshi, Sumiyoshi-ku, Osaka',
+        scheduleStation: '<strong>Nearest station:</strong> 5-minute walk from Sumiyoshi Taisha Station on the Nankai Main Line',
+        belongingsTitle: 'What to Bring',
         belonging1: 'Kendogi and hakama, if you have them',
+        belonging2: 'Drink and towel',
+        belonging3: 'Spare T-shirt, if needed',
         belonging4: 'Armor set, only if you have one',
         pricingTitle: 'Fees',
-        priceLabel: 'Monthly',
-        priceUnit: 'yen',
         pricingLead: '4,400 yen per month, tax included',
         pricingNote: 'Enrollment fees, insurance fees, and estimated equipment costs will be explained when you contact us.',
+        contactTitle: 'Trial & Contact',
+        contactLead: 'For trial lessons, visits, or questions, please contact us using the information below.',
+        contactName: 'Sumiyoshi Budokan',
+        contactAddressBlock: '2-9-89 Sumiyoshi, Sumiyoshi-ku, Osaka 558-0045',
+        emailLabel: 'Email',
+        officialSiteLabel: 'Official Website',
+        hoursLabel: 'Hours',
+        hoursText: '9:00-20:00 (Mon-Sat)<br>9:00-17:00 (Sun and holidays)<br>Closed every Tuesday',
         relatedLink: 'Naginata Classes for Children and Adults',
-        siblingMeta: 'Every Saturday, 13:00-15:00',
-        footerText: 'Sumiyoshi Budokan Adult Kendo Class. All rights reserved.',
-        ticker: ['Beginners welcome', 'A wide range of ages', 'Returning practitioners welcome', 'Every Saturday 11:30–13:00', '5 min from Sumiyoshi Taisha Sta.']
-      }
-    },
-    naginata: {
-      ja: {
-        title: '住吉武道館｜子供と大人のなぎなた教室',
-        navAbout: 'なぎなたの魅力',
-        navSchedule: '稽古日時',
-        navPricing: '受講料',
-        navFeatures: '講師プロフィール',
-        navContact: '体験・お問い合わせ',
-        heroEyebrow: '住吉武道館 ・ なぎなた',
-        heroTitle: '子供と大人の|なぎなた教室',
-        heroTagline: '凛とした美しい技を身につける、親しみやすい武道。',
-        heroText: 'なぎなたの魅力は、凛とした美しい技を身につけ、その美しい技は人の心に感動を与えます。<br>相手に対する礼儀や思いやりを養い、男女を問わず親しめる武道です。',
-        heroImageAlt: '住吉武道館 子供と大人のなぎなた教室の集合写真',
-        factFeeLabel: '受講料',
-        factFee: '円〜',
-        aboutTitle: 'なぎなたの魅力',
-        aboutLead: 'なぎなたは、相手に対する礼儀や思いやりを養い、男女を問わずできる親しみやすい武道です。<br>初めての方でも大丈夫ですので、ぜひ体験にお越しください。',
-        pillar1: '礼儀',
-        pillar2: '思いやり',
-        pillar3: '美しい技',
-        scheduleTitle: '稽古日時',
-        scheduleDate: '<strong>日時：</strong>毎週土曜日 13:00〜15:00',
-        belonging1: '稽古着・袴（お持ちの方）',
-        belonging4: 'なぎなた、防具一式（お持ちの方のみ）',
-        pricingTitle: '受講料',
-        tierKids: '小学生〜高校生',
-        tierAdults: '大学生〜一般',
-        priceUnit: '円',
-        pricing1: '<strong>5,500円</strong>（小学生〜高校生／男女）',
-        pricing2: '<strong>6,000円</strong>（大学生〜一般／男女）',
-        featuresTitle: '講師プロフィール',
-        featuresLead: '（公財）全日本なぎなた連盟<br>高田まりこ（教士） （公財）日本体育協会公認コーチ4',
-        profileOrg: '（公財）全日本なぎなた連盟',
-        profileName: '高田まりこ',
-        profileRank: '教士',
-        profileCert: '（公財）日本体育協会公認コーチ4',
-        titleAll: '全日本なぎなた選手権大会 優勝',
-        titleWest: '西日本なぎなた選手権大会 優勝',
-        titleTimes: '回',
-        profile1: '（元）近畿大学附属高等学校（非常勤講師）',
-        profile2: '（元）初芝学園橋本中学校高等学校（非常勤講師）',
-        profile3: '（元）大阪市立修道館（教室講師）',
-        profile4: '全日本なぎなた選手権大会 2回優勝',
-        profile5: '西日本なぎなた選手権大会 2回優勝',
-        profile6: '秩父宮記念大阪府体育振興会表彰',
-        profile7: '日本スポーツ賞受賞',
-        profile8: '（公財）JOC日本オリンピック委員会優秀選手育成奨励賞 2回受賞',
-        profile9: '（公財）JOC日本オリンピック委員会 創立100周年記念表彰',
-        profile10: '（公財）日本体育協会公認スポーツ指導者表彰',
-        profile11: '大阪府優秀スポーツ選手賞受賞 2回',
-        profile12: '世界なぎなた選手権大会審判員',
-        relatedLink: '大人の剣道教室はこちら',
-        siblingMeta: '毎週土曜日 11:30〜13:00',
-        footerText: '住吉武道館 子供と大人のなぎなた教室. All rights reserved.',
-        ticker: ['子供と大人のなぎなた教室', '男女を問わず親しめる武道', '初めての方でも大丈夫', '毎週土曜日 13:00–15:00', '住吉大社駅から徒歩5分']
-      },
-      en: {
-        title: 'Sumiyoshi Budokan | Naginata Classes for Children and Adults',
-        navAbout: 'About Naginata',
-        navSchedule: 'Schedule',
-        navPricing: 'Fees',
-        navFeatures: 'Instructor',
-        navContact: 'Trial & Contact',
-        heroEyebrow: 'Sumiyoshi Budokan · Naginata',
-        heroTitle: 'Naginata Classes for Children and Adults',
-        heroTagline: 'A welcoming martial art for graceful, disciplined movement.',
-        heroText: 'Naginata helps students develop graceful technique, courtesy, and consideration for others.<br>It is an approachable martial art for all genders and experience levels.',
-        heroImageAlt: 'Group photo of Sumiyoshi Budokan naginata class for children and adults',
-        factFeeLabel: 'Fees',
-        factFee: ' yen and up',
-        aboutTitle: 'About Naginata',
-        aboutLead: 'Naginata is an approachable martial art that cultivates courtesy and respect for others.<br>Beginners are welcome, so please feel free to come for a trial lesson.',
-        pillar1: 'Courtesy',
-        pillar2: 'Consideration',
-        pillar3: 'Graceful technique',
-        scheduleTitle: 'Schedule',
-        scheduleDate: '<strong>Date:</strong> Every Saturday, 13:00-15:00',
-        belonging1: 'Keikogi and hakama, if you have them',
-        belonging4: 'Naginata and armor set, only if you have them',
-        pricingTitle: 'Fees',
-        tierKids: 'Elementary to high school',
-        tierAdults: 'University students and adults',
-        priceUnit: 'yen',
-        pricing1: '<strong>5,500 yen</strong> (elementary school to high school students / all genders)',
-        pricing2: '<strong>6,000 yen</strong> (university students and adults / all genders)',
-        featuresTitle: 'Instructor Profile',
-        featuresLead: 'All Japan Naginata Federation<br>Mariko Takada (Kyoshi), Japan Sport Association Certified Coach 4',
-        profileOrg: 'All Japan Naginata Federation',
-        profileName: 'Mariko Takada',
-        profileRank: 'Kyoshi',
-        profileCert: 'Japan Sport Association Certified Coach 4',
-        titleAll: 'All Japan Naginata Championship, champion',
-        titleWest: 'West Japan Naginata Championship, champion',
-        titleTimes: 'x',
-        profile1: 'Former part-time instructor, Kindai University High School',
-        profile2: 'Former part-time instructor, Hatsushiba Gakuen Hashimoto Junior and Senior High School',
-        profile3: 'Former class instructor, Osaka Municipal Shudokan',
-        profile4: 'All Japan Naginata Championship, 2-time champion',
-        profile5: 'West Japan Naginata Championship, 2-time champion',
-        profile6: 'Chichibunomiya Memorial Osaka Sports Promotion Award',
-        profile7: 'Japan Sports Award recipient',
-        profile8: 'JOC Japanese Olympic Committee Excellent Athlete Development Encouragement Award, 2-time recipient',
-        profile9: 'JOC Japanese Olympic Committee 100th Anniversary Commemorative Award',
-        profile10: 'Japan Sport Association Certified Sports Instructor Award',
-        profile11: 'Osaka Prefecture Excellent Athlete Award, 2-time recipient',
-        profile12: 'Judge, World Naginata Championship',
-        relatedLink: 'Adult Kendo Class',
-        siblingMeta: 'Every Saturday, 11:30-13:00',
-        footerText: 'Sumiyoshi Budokan Naginata Classes for Children and Adults. All rights reserved.',
-        ticker: ['Naginata for children and adults', 'For all genders', 'Beginners welcome', 'Every Saturday 13:00–15:00', '5 min from Sumiyoshi Taisha Sta.']
+        footerText: 'Sumiyoshi Budokan Adult Kendo Class. All rights reserved.'
       }
     }
   };
+  let currentLang = localStorage.getItem('sumiyoshiLanguage') === 'en' ? 'en' : 'ja';
+  const menuCloseDuration = 1050;
+  let menuCloseTimer = null;
+  let scrollToKamishibaiScene = null;
 
-  const page = document.body.dataset.page === 'naginata' ? 'naginata' : 'kendo';
-  const header = document.querySelector('.site-header');
-  const menuToggle = document.querySelector('.menu-toggle');
-  const menuLabelEl = document.querySelector('.menu-toggle-label');
-  const nav = document.getElementById('site-nav');
-  const langToggle = document.querySelector('[data-lang-toggle]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lang = 'ja';
-  try { lang = localStorage.getItem('sumiyoshiLanguage') === 'en' ? 'en' : 'ja'; } catch (e) { /* storage off */ }
-
-  const dictFor = (l) => Object.assign({}, common[l], translations[page][l]);
-
-  /* hero title: split into characters (or words in English) for the entrance */
-  const splitTitle = () => {
-    const h = document.querySelector('.hero-title');
-    if (!h) return;
-    const raw = h.textContent;
-    const text = raw.replace(/\|/g, '');
-    h.setAttribute('aria-label', text);
-    const groups = lang === 'en' ? text.split(/\s+/) : raw.split('|');
-    let i = 0;
-    h.innerHTML = groups.map((g) => `<span class="grp" aria-hidden="true">${[...g].map((c) => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(lang === 'en' ? ' ' : '');
+  const menuLabel = (isOpen) => {
+    if (currentLang === 'en') return isOpen ? 'Close menu' : 'Open menu';
+    return isOpen ? 'メニューを閉じる' : 'メニューを開く';
   };
 
-  const menuText = (open) => (lang === 'en' ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー'));
-  const menuAria = (open) => (lang === 'en' ? (open ? 'Close menu' : 'Open menu') : (open ? 'メニューを閉じる' : 'メニューを開く'));
+  const menuOpenTextLabel = () => (currentLang === 'en' ? 'Menu' : 'メニュー');
+  const menuCloseTextLabel = () => (currentLang === 'en' ? 'Close' : '閉じる');
 
-  const applyLanguage = (l) => {
-    lang = l;
-    const dict = dictFor(l);
-    document.documentElement.lang = l;
+  const applyLanguage = (lang) => {
+    currentLang = lang;
+    const dict = translations[page]?.[lang];
+    if (!dict) return;
+    document.documentElement.lang = lang;
     document.title = dict.title;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const v = dict[el.dataset.i18n];
-      if (v != null) el.innerHTML = v;
+      const key = el.dataset.i18n;
+      if (dict[key]) el.innerHTML = dict[key];
     });
     document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
       el.dataset.i18nAttr.split(',').forEach((entry) => {
@@ -301,131 +125,578 @@
       });
     });
     if (langToggle) {
-      langToggle.textContent = l === 'ja' ? 'English' : '日本語';
-      langToggle.setAttribute('aria-label', l === 'ja' ? 'Switch to English' : '日本語に切り替え');
+      langToggle.textContent = lang === 'ja' ? 'English' : '日本語';
+      langToggle.setAttribute('aria-label', lang === 'ja' ? 'Switch to English' : '日本語に切り替え');
     }
-    const open = header.classList.contains('nav-open');
-    if (menuLabelEl) menuLabelEl.textContent = menuText(open);
-    if (menuToggle) menuToggle.setAttribute('aria-label', menuAria(open));
-    splitTitle();
-    const track = document.querySelector('.ticker-track');
-    if (track && dict.ticker) {
-      const run = dict.ticker.map((t) => `<span>${t}</span><i>${page === 'kendo' ? '剣' : '薙'}</i>`).join('');
-      track.innerHTML = `<div class="ticker-run">${run}</div><div class="ticker-run">${run}</div>`;
+    if (menuToggle) {
+      const isOpen = header?.classList.contains('nav-open') || false;
+      menuToggle.setAttribute('aria-label', menuLabel(isOpen));
     }
-    try { localStorage.setItem('sumiyoshiLanguage', l); } catch (e) { /* storage off */ }
+    if (menuToggleLabel) {
+      menuToggleLabel.textContent = menuOpenTextLabel();
+    }
+    if (menuCloseText) {
+      menuCloseText.textContent = menuCloseTextLabel();
+    }
+    prepareHeroCopy();
+    localStorage.setItem('sumiyoshiLanguage', lang);
   };
 
-  /* menu */
-  const setMenu = (open) => {
-    header.classList.toggle('nav-open', open);
-    document.body.classList.toggle('nav-lock', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', menuAria(open));
-    if (menuLabelEl) menuLabelEl.textContent = menuText(open);
+  const prepareHeroCopy = () => {
+    const heroCopy = document.querySelector('[data-i18n="heroText"]');
+    if (!heroCopy) return;
+    const lines = heroCopy.innerHTML
+      .split(/<br\s*\/?>/i)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (!lines.length) return;
+    heroCopy.innerHTML = lines
+      .map((line) => `<span class="hero-copy-line">${line}</span>`)
+      .join('');
   };
-  menuToggle?.addEventListener('click', () => setMenu(!header.classList.contains('nav-open')));
-  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('nav-open')) { setMenu(false); menuToggle.focus(); } });
 
-  langToggle?.addEventListener('click', () => {
-    applyLanguage(lang === 'ja' ? 'en' : 'ja');
-    requestAnimationFrame(() => document.body.classList.add('is-loaded'));
-  });
-
-  applyLanguage(lang);
-  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-loaded')));
-
-  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
-
-  /* dial: ticks and the practice time as an arc on a 12-hour face */
-  const polar = (deg, r) => {
-    const a = (deg - 90) * Math.PI / 180;
-    return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
-  };
-  document.querySelectorAll('.time-card').forEach((card) => {
-    const ticks = card.querySelector('.dial-ticks');
-    const arc = card.querySelector('.dial-arc');
-    if (!ticks || !arc) return;
-    let t = '';
-    for (let i = 0; i < 60; i++) {
-      const major = i % 5 === 0;
-      const [x1, y1] = polar(i * 6, major ? 74 : 79);
-      const [x2, y2] = polar(i * 6, 84);
-      t += `<line ${major ? 'class="major" ' : ''}x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}"/>`;
+  const closeMenu = (onClosed) => {
+    if (!header || !menuToggle) {
+      onClosed?.();
+      return;
     }
-    ticks.innerHTML = t;
-    const toDeg = (s) => { const [h, m] = s.split(':').map(Number); return ((h % 12) + m / 60) * 30; };
-    const a0 = toDeg(card.dataset.start);
-    let a1 = toDeg(card.dataset.end);
-    if (a1 <= a0) a1 += 360;
-    const R = 70, r = 44;
-    const [ox0, oy0] = polar(a0, R), [ox1, oy1] = polar(a1, R);
-    const [ix1, iy1] = polar(a1, r), [ix0, iy0] = polar(a0, r);
-    const large = a1 - a0 > 180 ? 1 : 0;
-    arc.setAttribute('d', `M${ox0} ${oy0} A${R} ${R} 0 ${large} 1 ${ox1} ${oy1} L${ix1} ${iy1} A${r} ${r} 0 ${large} 0 ${ix0} ${iy0}Z`);
-  });
+    if (!header.classList.contains('nav-open')) {
+      onClosed?.();
+      return;
+    }
+    window.clearTimeout(menuCloseTimer);
+    header.classList.remove('nav-open');
+    header.classList.add('nav-closing');
+    document.body.classList.remove('nav-lock');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', menuLabel(false));
+    menuCloseTimer = window.setTimeout(() => {
+      header.classList.remove('nav-closing');
+      onClosed?.();
+    }, menuCloseDuration);
+  };
 
-  /* reveal on scroll */
-  const revealSel = '.watermark, .footer-logo, .photo-strip, .sec-head, .about-lead, .pillar, .feature, .feature-lead, .time-card, .belongings-section, .price-card, .tier, .profile-card, .title-card, .career li, .contact-lead, .contact-big, .contact-info, .sibling';
-  const targets = [...document.querySelectorAll(revealSel)];
-  targets.forEach((el) => {
-    if (!el.matches('.sec-head, .watermark, .footer-logo, .photo-strip')) el.classList.add('reveal');
-    const sibs = [...el.parentElement.children].filter((c) => c.matches(revealSel));
-    const idx = Math.max(0, sibs.indexOf(el));
-    el.style.setProperty('--d', `${Math.min(idx, 6) * 80}ms`);
-  });
-  let proxyMap = new Map();
-  if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        (proxyMap.get(en.target) || en.target).classList.add('is-visible');
-        io.unobserve(en.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    // clip-path hides these from the observer, so watch their parent instead
-    const proxies = new Map();
-    targets.forEach((el) => {
-      if (el.matches('.watermark, .footer-logo')) { proxies.set(el.parentElement, el); io.observe(el.parentElement); } else io.observe(el);
+  if (menuToggle && header && nav) {
+    menuToggle.addEventListener('click', () => {
+      if (header.classList.contains('nav-open')) {
+        closeMenu();
+        return;
+      }
+
+      window.clearTimeout(menuCloseTimer);
+      header.classList.remove('nav-closing');
+      header.classList.add('nav-open');
+      document.body.classList.add('nav-lock');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', menuLabel(true));
     });
-    proxyMap = proxies;
-  } else {
-    targets.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* scroll: header state, progress, hero parallax, current section, dock */
-  const progress = document.querySelector('.progress');
-  const dock = document.querySelector('.dock');
-  const hero = document.getElementById('hero');
-  const heroVisual = document.querySelector('.hero-visual');
-  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const darkZones = [...document.querySelectorAll('.band, .contact, .site-footer, footer')];
-  let ticking = false;
-  const onScroll = () => {
-    ticking = false;
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    header.classList.toggle('scrolled', y > 12);
-    document.body.classList.toggle('past-hero', y > window.innerHeight * 0.6);
-    const hb = header.offsetHeight || 64;
-    header.classList.toggle('on-dark', y > 12 && darkZones.some((z) => { const r = z.getBoundingClientRect(); return r.top <= hb * 0.6 && r.bottom >= hb * 0.6; }));
-    if (progress) progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-    if (heroVisual && !reduce) {
-      const hh = hero.offsetHeight || 1;
-      heroVisual.style.setProperty('--sy', Math.min(1, Math.max(0, y / hh)).toFixed(3));
-    }
-    if (dock) {
-      const contact = document.getElementById('contact');
-      const nearContact = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.6;
-      dock.classList.toggle('show', y > window.innerHeight * 0.55 && !nearContact);
-    }
-    let current = null;
-    sections.forEach((s) => { if (s.getBoundingClientRect().top < window.innerHeight * 0.4) current = s; });
-    links.forEach((a) => a.classList.toggle('is-current', !!current && a.getAttribute('href') === `#${current.id}`));
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ja' ? 'en' : 'ja');
+      window.setTimeout(buildKamishibaiStage, 0);
+    });
+  }
+
+  applyLanguage(currentLang);
+
+  const smoothScrollTo = (targetY, duration = 650) => {
+    const startY = window.scrollY || window.pageYOffset;
+    const distance = targetY - startY;
+    const startTime = performance.now();
+
+    const easeInOutCubic = (t) => {
+      if (t < 0.5) return 4 * t * t * t;
+      return 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
+
+    const step = (currentTime) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeInOutCubic(progress);
+      window.scrollTo(0, startY + distance * eased);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
   };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  onScroll();
-})();
+
+  // ロードアニメーションを隠す
+  const loader = document.getElementById('page-loader');
+  if (loader) {
+    // CSS閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる
+    setTimeout(() => {
+      loader.style.opacity = '0';
+      loader.style.transition = 'opacity 0.4s ease-out';
+      document.body.classList.add('loader-revealing');
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 400);
+    }, 3300);
+  } else {
+    document.body.classList.add('loader-revealing');
+  }
+
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('[data-year]').forEach((yearEl) => {
+    yearEl.textContent = currentYear;
+  });
+
+  // ナビゲーションのスムーススクロール（ヘッダー分のオフセット付き）
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href')?.slice(1);
+      if (!targetId) return;
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      e.preventDefault();
+      const scrollToTarget = () => {
+        const kamishibaiIndexById = {
+          hero: 0,
+          about: 1,
+          features: 1,
+          schedule: 2,
+          pricing: 2,
+          contact: 3
+        };
+        if (document.body.classList.contains('has-kamishibai-stage') && targetId in kamishibaiIndexById) {
+          if (scrollToKamishibaiScene?.(kamishibaiIndexById[targetId])) return;
+          return;
+        }
+
+        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 10;
+        smoothScrollTo(Math.max(0, targetTop));
+      };
+
+      const wasMenuOpen = header?.classList.contains('nav-open');
+      closeMenu();
+      window.setTimeout(scrollToTarget, wasMenuOpen ? 180 : 0);
+    });
+  });
+
+  // 閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる閉じる
+  const revealTargets = document.querySelectorAll(
+    '.section-title, .belongings-title, .section-lead, .section-note, .badge-row, .cards .card, .schedule-simple, .belongings-list, .contact-methods'
+  );
+  const revealDelayFor = (el) => {
+    if (el.classList.contains('section-title') || el.classList.contains('belongings-title')) return 0;
+    if (el.classList.contains('section-lead')) return 240;
+    return 420;
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.setProperty('--reveal-delay', `${revealDelayFor(el)}ms`);
+      requestAnimationFrame(() => el.classList.add('is-visible'));
+    });
+  } else {
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.setProperty('--reveal-delay', `${revealDelayFor(el)}ms`);
+    });
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -10% 0px',
+        threshold: 0.05
+      }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    // 念のため初期表示範囲は即時表示（端末差の吸収）
+    requestAnimationFrame(() => {
+      revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          el.classList.add('is-visible');
+        }
+      });
+    });
+  }
+
+  // 簡易的なお問い合わせフォームのダミー送信処理
+
+  let kamishibaiCleanup = null;
+
+  function buildKamishibaiStage() {
+    kamishibaiCleanup?.();
+    kamishibaiCleanup = null;
+
+    const existing = document.querySelector('.kamishibai-stage');
+    existing?.remove();
+    const existingTrack = document.querySelector('.kamishibai-scroll-track');
+    existingTrack?.remove();
+
+    const sceneGroups = [
+      ['#hero .hero-inner'],
+      ['#about .section-inner', '#features .section-inner'],
+      ['#schedule .section-inner', '#pricing .section-inner'],
+      ['#contact .section-inner']
+    ];
+    const sources = sceneGroups.map((selectors) => selectors
+      .map((selector) => document.querySelector(selector))
+      .filter(Boolean));
+    if (sources.some((group) => !group.length)) return;
+
+    const stage = document.createElement('div');
+    stage.className = 'kamishibai-stage';
+    stage.setAttribute('aria-hidden', 'true');
+    sources.forEach((group, index) => {
+      const scene = document.createElement('section');
+      scene.className = 'kamishibai-scene';
+      scene.style.zIndex = String(index + 1);
+      const container = document.createElement('div');
+      container.className = 'container';
+      const stack = document.createElement('div');
+      stack.className = index === 0 ? '' : 'kamishibai-card-stack';
+
+      group.forEach((source) => {
+        const clone = source.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        clone.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+          el.classList.remove('reveal-on-scroll');
+          el.classList.remove('is-visible');
+          el.style.removeProperty('--reveal-delay');
+        });
+        stack.appendChild(clone);
+      });
+
+      container.appendChild(stack);
+      scene.appendChild(container);
+      stage.appendChild(scene);
+    });
+
+    document.body.appendChild(stage);
+    document.body.classList.add('has-kamishibai-stage');
+    document.documentElement.classList.add('has-kamishibai-stage');
+
+    const scenes = [...stage.querySelectorAll('.kamishibai-scene')];
+    document.documentElement.style.setProperty('--kamishibai-scenes', String(scenes.length));
+
+    const scrollTrack = document.createElement('div');
+    scrollTrack.className = 'kamishibai-scroll-track';
+    scrollTrack.setAttribute('aria-hidden', 'true');
+    scenes.forEach(() => {
+      const marker = document.createElement('div');
+      marker.className = 'kamishibai-scroll-marker';
+      scrollTrack.appendChild(marker);
+    });
+    document.body.insertBefore(scrollTrack, stage);
+
+    let ticking = false;
+    let scrollSettleTimer = null;
+    let snapReleaseTimer = null;
+    let sceneAnimationFrame = null;
+    let renderedScenePosition = 0;
+    const listenerController = new AbortController();
+    const listenerOptions = { signal: listenerController.signal };
+    const maxSceneIndex = scenes.length - 1;
+    const sceneTransitionDuration = 760;
+    const sceneAnimationDelay = 360;
+
+    const fitKamishibaiScenes = () => {
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      scenes.forEach((scene) => {
+        const stack = scene.querySelector('.kamishibai-card-stack');
+        const container = scene.querySelector('.container');
+        if (!stack || !container) return;
+
+        stack.style.removeProperty('--scene-fit');
+        if (!isMobile) return;
+
+        const containerStyle = window.getComputedStyle(container);
+        const paddingY = parseFloat(containerStyle.paddingTop) + parseFloat(containerStyle.paddingBottom);
+        const availableHeight = window.innerHeight - headerHeight - paddingY - 12;
+        const contentHeight = stack.scrollHeight;
+        if (contentHeight <= 0 || availableHeight <= 0) return;
+
+        const scale = Math.min(1, Math.max(0.76, availableHeight / contentHeight));
+        stack.style.setProperty('--scene-fit', scale.toFixed(3));
+      });
+    };
+
+    const setCurrentScene = (sceneIndex) => {
+      scenes.forEach((scene, index) => {
+        const isCurrent = index === sceneIndex;
+        scene.classList.toggle('is-current', isCurrent);
+        if (!isCurrent || scene.classList.contains('scene-animated')) return;
+        window.setTimeout(() => {
+          if (!scene.classList.contains('is-current') || scene.classList.contains('scene-animated')) return;
+          scene.classList.add('scene-animate');
+          scene.classList.add('scene-animated');
+        }, index === 0 ? 0 : sceneAnimationDelay);
+        window.setTimeout(() => {
+          scene.classList.remove('scene-animate');
+        }, sceneAnimationDelay + 1600);
+      });
+    };
+
+    const renderScene = (scenePosition) => {
+      renderedScenePosition = scenePosition;
+      stage.classList.add('is-active');
+      document.body.classList.remove('kamishibai-ending');
+      scenes.forEach((scene, index) => {
+        const offset = Math.max(-100, Math.min(100, (index - scenePosition) * 100));
+        scene.style.transform = `translate3d(0, ${offset.toFixed(2)}%, 0)`;
+      });
+    };
+
+    const animateToScene = (targetIndex) => {
+      window.cancelAnimationFrame(sceneAnimationFrame);
+      const startPosition = renderedScenePosition;
+      const distance = targetIndex - startPosition;
+      const startedAt = performance.now();
+
+      const animate = (now) => {
+        const elapsed = now - startedAt;
+        const progress = Math.min(1, elapsed / sceneTransitionDuration);
+        const easedProgress = 1 - Math.pow(1 - progress, 4);
+        renderScene(startPosition + distance * easedProgress);
+        if (progress < 1) {
+          sceneAnimationFrame = window.requestAnimationFrame(animate);
+          return;
+        }
+        renderScene(targetIndex);
+        sceneAnimationFrame = null;
+      };
+
+      sceneAnimationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const getKamishibaiEnd = () => window.innerHeight * maxSceneIndex;
+
+    const getIndexFromScroll = () => {
+      const end = getKamishibaiEnd();
+      const y = Math.max(0, Math.min(end, window.scrollY || window.pageYOffset));
+      return Math.max(0, Math.min(maxSceneIndex, Math.round((y / Math.max(1, end)) * maxSceneIndex)));
+    };
+
+    let currentSceneIndex = getIndexFromScroll();
+    setCurrentScene(currentSceneIndex);
+    renderScene(currentSceneIndex);
+
+    const update = () => {
+      ticking = false;
+      stage.classList.add('is-active');
+      document.body.classList.remove('kamishibai-ending');
+    };
+
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    let isSnapping = false;
+    let touchStartY = null;
+    let touchPendingDirection = 0;
+
+    const isMenuActive = () => header?.classList.contains('nav-open')
+      || document.body.classList.contains('nav-lock');
+
+    const scrollToKamishibaiY = (targetY) => {
+      window.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
+    };
+
+    const releaseSnap = () => {
+      window.clearTimeout(snapReleaseTimer);
+      snapReleaseTimer = window.setTimeout(() => {
+        isSnapping = false;
+      }, 0);
+    };
+
+    const snapToNearestScene = ({ force = false, immediate = false } = {}) => {
+      if (isMenuActive()) return;
+      if (isSnapping && !force) return;
+      const end = getKamishibaiEnd();
+      const y = window.scrollY || window.pageYOffset;
+      if (y < -2 || y > end + 2) return;
+
+      const clampedY = Math.max(0, Math.min(end, y));
+      const nearestIndex = Math.round((clampedY / Math.max(1, end)) * maxSceneIndex);
+      const targetY = (end / maxSceneIndex) * nearestIndex;
+      if (Math.abs(clampedY - targetY) < 2) {
+        currentSceneIndex = nearestIndex;
+        setCurrentScene(currentSceneIndex);
+        renderScene(currentSceneIndex);
+        return;
+      }
+
+      isSnapping = true;
+      currentSceneIndex = nearestIndex;
+      setCurrentScene(currentSceneIndex);
+      animateToScene(currentSceneIndex);
+      scrollToKamishibaiY(targetY);
+      releaseSnap();
+    };
+
+    const scheduleSettleSnap = (delay = 0, options = {}) => {
+      if (isMenuActive()) return;
+      if (isSnapping) return;
+      window.clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = window.setTimeout(() => snapToNearestScene(options), delay);
+    };
+
+    const snapKamishibai = (direction) => {
+      if (isMenuActive()) return;
+      const end = getKamishibaiEnd();
+      const y = window.scrollY || window.pageYOffset;
+      if ((direction < 0 && y <= 2) || (direction > 0 && y >= end - 2)) return;
+
+      const nextIndex = Math.max(0, Math.min(maxSceneIndex, currentSceneIndex + direction));
+      const targetY = (end / maxSceneIndex) * nextIndex;
+      if (nextIndex === currentSceneIndex) return;
+
+      isSnapping = true;
+      currentSceneIndex = nextIndex;
+      setCurrentScene(currentSceneIndex);
+      animateToScene(currentSceneIndex);
+      scrollToKamishibaiY(targetY);
+      releaseSnap();
+    };
+
+    scrollToKamishibaiScene = (targetIndex) => {
+      if (isMenuActive()) return false;
+      if (targetIndex < 0 || targetIndex > maxSceneIndex) return false;
+      const end = getKamishibaiEnd();
+      const targetY = (end / maxSceneIndex) * targetIndex;
+      if (targetIndex === currentSceneIndex && Math.abs((window.scrollY || window.pageYOffset) - targetY) < 2) {
+        return true;
+      }
+
+      isSnapping = true;
+      currentSceneIndex = targetIndex;
+      setCurrentScene(currentSceneIndex);
+      animateToScene(currentSceneIndex);
+      scrollToKamishibaiY(targetY);
+      releaseSnap();
+      return true;
+    };
+    const handleWheelSnap = (event) => {
+      if (isMenuActive()) return;
+      const end = getKamishibaiEnd();
+      const y = window.scrollY || window.pageYOffset;
+      if (y < -2 || y > end + 2) return;
+      if (Math.abs(event.deltaY) < 8) return;
+      event.preventDefault();
+      snapKamishibai(event.deltaY > 0 ? 1 : -1);
+    };
+
+    const handleTouchStart = (event) => {
+      if (isMenuActive()) return;
+      touchStartY = event.touches[0]?.clientY ?? null;
+      touchPendingDirection = 0;
+    };
+
+    const handleTouchMove = (event) => {
+      if (isMenuActive()) return;
+      if (touchStartY === null) return;
+      const currentY = event.touches[0]?.clientY ?? touchStartY;
+      const delta = touchStartY - currentY;
+      if (Math.abs(delta) < 36) return;
+      const end = getKamishibaiEnd();
+      const y = window.scrollY || window.pageYOffset;
+      if ((delta < 0 && y <= 2) || (delta > 0 && y >= end - 2)) return;
+      event.preventDefault();
+      touchPendingDirection = delta > 0 ? 1 : -1;
+    };
+
+    const handleTouchEnd = () => {
+      if (isMenuActive()) {
+        touchStartY = null;
+        touchPendingDirection = 0;
+        return;
+      }
+      touchStartY = null;
+      if (touchPendingDirection) {
+        const direction = touchPendingDirection;
+        touchPendingDirection = 0;
+        snapKamishibai(direction);
+        return;
+      }
+      scheduleSettleSnap(0, { force: true });
+    };
+
+    const handleInteractionEnd = () => {
+      if (isMenuActive()) return;
+      scheduleSettleSnap(0, { force: true });
+    };
+
+    const handleScroll = () => {
+      if (isMenuActive()) return;
+      requestUpdate();
+    };
+
+    fitKamishibaiScenes();
+    update();
+    window.addEventListener('scroll', handleScroll, { passive: true, ...listenerOptions });
+    window.addEventListener('scrollend', snapToNearestScene, { passive: true, ...listenerOptions });
+    window.addEventListener('resize', () => {
+      fitKamishibaiScenes();
+      requestUpdate();
+      scheduleSettleSnap();
+    }, listenerOptions);
+    window.addEventListener('load', () => {
+      fitKamishibaiScenes();
+      renderScene(currentSceneIndex);
+    }, listenerOptions);
+    window.addEventListener('wheel', handleWheelSnap, { passive: false, ...listenerOptions });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true, ...listenerOptions });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false, ...listenerOptions });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true, ...listenerOptions });
+    window.addEventListener('touchcancel', handleTouchEnd, { passive: true, ...listenerOptions });
+    window.addEventListener('mouseup', handleInteractionEnd, { passive: true, ...listenerOptions });
+    window.addEventListener('keyup', handleInteractionEnd, { passive: true, ...listenerOptions });
+
+    kamishibaiCleanup = () => {
+      scrollToKamishibaiScene = null;
+      listenerController.abort();
+      window.cancelAnimationFrame(sceneAnimationFrame);
+      window.clearTimeout(scrollSettleTimer);
+      window.clearTimeout(snapReleaseTimer);
+    };
+  }
+
+  buildKamishibaiStage();
+
+  const form = document.querySelector('.contact-form');
+  const messageEl = document.getElementById('form-message');
+
+  if (form && messageEl) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+
+      if (!name || !email || !message) return;
+
+      if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
+        messageEl.textContent = '未入力の項目があります。';
+        messageEl.classList.remove('success');
+        messageEl.classList.add('error');
+        return;
+      }
+
+      // 本来ここでサーバーに送信処理を行う
+      messageEl.textContent = '送信ありがとうございます！（ダミー処理です）';
+      messageEl.classList.remove('error');
+      messageEl.classList.add('success');
+
+      form.reset();
+    });
+  }
+});
