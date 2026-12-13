@@ -3,186 +3,250 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>住吉武道館｜大人の剣道教室</title>
+  <meta name="description" content="住吉武道館の大人の剣道教室。毎週土曜日 11:30〜13:00、南海本線「住吉大社駅」から徒歩5分。初心者・再開の方も歓迎、月額4,400円（税込）。" />
+  <meta name="theme-color" content="#1f2d4d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="住吉武道館｜大人の剣道教室" />
+  <meta property="og:description" content="大人のための、心と体を整える剣道。毎週土曜日 11:30〜13:00、住吉大社駅から徒歩5分。" />
+  <meta property="og:image" content="https://pecov2.github.io/my-site/hero-1600.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Sawarabi+Mincho&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260506au" />
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E5%89%A3%E9%81%93%E3%81%AA%E3%81%8E%E3%81%9F%E8%96%99&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="hero-1600.webp" imagesrcset="hero-900.webp 900w, hero-1600.webp 1600w" imagesizes="(min-width: 960px) 52vw, 100vw">
+  <link rel="stylesheet" href="style.css?v=20261213c" />
 </head>
 
-<body class="js-ready" data-page="kendo">
-  <div id="page-loader">
-    <div class="loader-panel left"></div>
-    <div class="loader-panel right"></div>
-    <div class="loader-shinai"></div>
-  </div>
+<body data-page="kendo">
+  <a class="skip" href="#about">本文へ</a>
+  <div class="progress" aria-hidden="true"><span class="progress-fill"></span><i class="progress-mark m1"></i><i class="progress-mark m2"></i></div>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#hero" class="logo">
-        <span class="logo-main" data-i18n="logoMain">住吉武道館</span>
-        <span class="logo-sub">SUMIYOSHI BUDOKAN</span>
+    <div class="header-inner">
+      <a href="#hero" class="logo" aria-label="住吉武道館">
+        <img src="logo-ink.webp" width="900" height="229" alt="住吉武道館 SUMIYOSHI BUDOKAN" class="logo-img">
       </a>
-      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-toggle-label">メニュー</span>
-        <span class="menu-close-text">閉じる</span>
-      </button>
-      <nav class="nav" id="site-nav">
-        <a href="#about" data-i18n="navAbout">教室について</a>
-        <a href="#features" data-i18n="navFeatures">教室の特徴</a>
-        <a href="#schedule" data-i18n="navSchedule">稽古日・場所</a>
-        <a href="#pricing" data-i18n="navPricing">料金</a>
-        <a href="#contact" data-i18n="navContact">体験・お問い合わせ</a>
-        <button class="language-toggle" type="button" data-lang-toggle>English</button>
+      <nav class="nav" id="site-nav" aria-label="ページ内メニュー">
+        <a href="#about"><span class="nav-no">一</span><span data-i18n="navAbout">教室について</span></a>
+        <a href="#features"><span class="nav-no">二</span><span data-i18n="navFeatures">教室の特徴</span></a>
+        <a href="#schedule"><span class="nav-no">三</span><span data-i18n="navSchedule">稽古日・場所</span></a>
+        <a href="#pricing"><span class="nav-no">四</span><span data-i18n="navPricing">料金</span></a>
+        <a href="#contact" class="nav-cta"><span class="nav-no">五</span><span data-i18n="navContact">体験・お問い合わせ</span></a>
       </nav>
+      <button class="language-toggle" type="button" data-lang-toggle>English</button>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-toggle-label">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
-    <section id="hero" class="hero kamishibai-panel panel-photo" style="--panel-index: 1;">
-      <div class="container hero-inner">
+    <section id="hero" class="hero">
+      <div class="hero-grid">
         <div class="hero-text">
-          <h1 data-i18n="heroTitle">大人の剣道教室</h1>
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">住吉武道館 ・ 剣道</span></p>
+          <h1 class="hero-title" data-i18n="heroTitle">大人の剣道教室</h1>
           <p class="hero-tagline" data-i18n="heroTagline">大人のための、心と体を整える剣道。</p>
-          <p class="hero-copy" data-i18n="heroText">
-            休日のリフレッシュや、しばらく離れていた方の再開にも。
-住吉の静かな空間で、あらためて自分と向き合う時間を過ごしてみませんか。
-          </p>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-flow-text" aria-hidden="true">
-            <svg viewBox="0 0 260 260" focusable="false">
-              <defs>
-                <path id="hero-flow-path" d="M 130,130 m -104,0 a 104,104 0 1,1 208,0 a 104,104 0 1,1 -208,0" />
-              </defs>
-              <text>
-                <textPath href="#hero-flow-path" startOffset="0%">
-                  SUMIYOSHI BUDOKAN &middot; KENDO CLASS &middot; SUMIYOSHI BUDOKAN &middot; KENDO CLASS &middot; SUMIYOSHI BUDOKAN &middot; KENDO CLASS &middot;
-                </textPath>
-              </text>
-            </svg>
+          <p class="hero-copy" data-i18n="heroText">休日のリフレッシュや、しばらく離れていた方の再開にも。<br>住吉の静かな空間で、あらためて自分と向き合う時間を過ごしてみませんか。</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn primary"><span data-i18n="ctaTrial">見学・体験を申し込む</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a href="#schedule" class="btn line" data-i18n="ctaSchedule">稽古日を見る</a>
           </div>
+        </div>
+
+        <figure class="hero-visual">
           <div class="hero-photo">
-            <img src="1.png" alt="住吉武道館 大人の剣道教室の集合写真" class="hero-photo-img" data-i18n-attr="alt:heroImageAlt" />
-            <div class="hero-photo-overlay"></div>
+            <picture>
+              <source type="image/webp" srcset="hero-900.webp 900w, hero-1600.webp 1600w" sizes="(min-width: 960px) 52vw, 100vw">
+              <img src="hero-1600.jpg" srcset="hero-900.jpg 900w, hero-1600.jpg 1600w" sizes="(min-width: 960px) 52vw, 100vw" width="1446" height="1087" alt="住吉武道館 大人の剣道教室の集合写真" class="hero-photo-img" data-i18n-attr="alt:heroImageAlt" fetchpriority="high">
+            </picture>
           </div>
+          <svg class="hero-strike" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L600 12" /></svg>
+          <span class="seal" aria-hidden="true"><span data-i18n="seal">初心者<br>歓迎</span></span>
+          <figcaption class="hero-caption">SUMIYOSHI BUDOKAN — KENDO CLASS</figcaption>
+        </figure>
+      </div>
+
+      <dl class="facts">
+        <div class="fact"><dt data-i18n="factDayLabel">稽古日</dt><dd><span data-i18n="factDay">毎週土曜日</span> <b>11:30–13:00</b></dd></div>
+        <div class="fact"><dt data-i18n="factAccessLabel">アクセス</dt><dd><span data-i18n="factAccess">住吉大社駅から</span> <b data-i18n="factWalk">徒歩5分</b></dd></div>
+        <div class="fact"><dt data-i18n="factFeeLabel">月謝</dt><dd><b>4,400</b><span data-i18n="factFee">円／月（税込）</span></dd></div>
+      </dl>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+
+    <section id="about" class="section about">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">一</span>
+          <span class="sec-en">ABOUT</span>
+          <h2 class="sec-title" data-i18n="aboutTitle">教室について</h2>
+          <svg class="brush" viewBox="0 0 220 14" aria-hidden="true"><path d="M2 9 C 60 3, 140 4, 218 7" /></svg>
+        </header>
+        <div class="about-grid">
+          <p class="about-lead" data-i18n="aboutLead">一人ひとりの目的や体力に合わせて、無理のないペースで稽古を行います。<br>剣道を通して、姿勢・呼吸・心の持ち方を少しずつ整えていくことを大切にしています。</p>
+          <ol class="pillars">
+            <li class="pillar"><span class="pillar-no">壱</span><span class="pillar-word" data-i18n="pillar1">姿勢</span><span class="pillar-en">POSTURE</span></li>
+            <li class="pillar"><span class="pillar-no">弐</span><span class="pillar-word" data-i18n="pillar2">呼吸</span><span class="pillar-en">BREATH</span></li>
+            <li class="pillar"><span class="pillar-no">参</span><span class="pillar-word" data-i18n="pillar3">心</span><span class="pillar-en">MIND</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="container section-inner">
-        <h2 class="section-title" data-i18n="aboutTitle">教室について</h2>
-        <p class="section-lead" data-i18n="aboutLead">
-          一人ひとりの目的や体力に合わせて、無理のないペースで稽古を行います。
-剣道を通して、姿勢・呼吸・心の持ち方を少しずつ整えていくことを大切にしています。
-        </p>
-      </div>
-    </section>
+    <div class="photo-strip" aria-hidden="true">
+      <img src="hero-1600.webp" alt="" width="1446" height="1087" loading="lazy" decoding="async">
+      <svg class="strip-strike" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M-10 196 L1010 104" /></svg>
+    </div>
 
-    <section id="features" class="section kamishibai-panel panel-features" style="--panel-index: 2;">
-      <div class="container section-inner">
-        <h2 class="section-title" data-i18n="featuresTitle">教室の特徴</h2>
-        <div class="badge-row">
-          <span class="badge" data-i18n="badge1">初心者歓迎</span>
-          <span class="badge" data-i18n="badge2">幅広い年代が参加</span>
-          <span class="badge" data-i18n="badge3">再開の方も歓迎</span>
-        </div>
-        <p class="section-lead" data-i18n="featuresLead">
-          それぞれの経験や状態に応じて、内容を調整しながら指導を行います。
-初めての方も、安心してご参加いただけます。
-        </p>
-      </div>
-    </section>
-
-    <section id="schedule" class="section">
-      <div class="container section-inner">
-        <h2 class="section-title" data-i18n="scheduleTitle">稽古日時・場所</h2>
-        <div class="schedule-simple">
-          <p data-i18n="scheduleDate"><strong>日時：</strong>毎週土曜日 11:30〜13:00</p>
-          <p data-i18n="schedulePlace"><strong>場所：</strong>住吉武道館　大阪市住吉区住吉2-9-89</p>
-          <p data-i18n="scheduleStation"><strong>最寄駅：</strong>南海本線「住吉大社駅」から徒歩5分</p>
-        </div>
-        <div class="belongings-section">
-          <h3 class="belongings-title" data-i18n="belongingsTitle">持ち物</h3>
-          <ul class="belongings-list">
-            <li data-i18n="belonging1">剣道着・袴（お持ちの方）</li>
-            <li data-i18n="belonging2">飲み物、タオル</li>
-            <li data-i18n="belonging3">替えのTシャツ（必要に応じて）</li>
-            <li data-i18n="belonging4">防具一式（お持ちの方のみ）</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="section gray kamishibai-panel panel-pricing" style="--panel-index: 3;">
-      <div class="container section-inner">
-        <h2 class="section-title" data-i18n="pricingTitle">料金のご案内</h2>
-        <p class="section-lead" data-i18n="pricingLead">月額4,400円（税込）</p>
-        <p class="section-note" data-i18n="pricingNote">
-          ※入会金、保険料、防具購入の目安などは、お問い合わせ時にご案内いたします。
-        </p>
-      </div>
-    </section>
-
-    <section id="contact" class="section kamishibai-panel panel-contact" style="--panel-index: 4;">
-      <div class="container section-inner">
-        <h2 class="section-title" data-i18n="contactTitle">体験・お問い合わせ</h2>
-        <p class="section-lead" data-i18n="contactLead">
-          見学・体験のお申し込みやご質問は、下記よりお気軽にご連絡ください。
-        </p>
-        <ul class="contact-methods">
-          <li>
-            <strong data-i18n="contactName">住吉武道館</strong>
+    <section id="features" class="section features band">
+      <span class="watermark" aria-hidden="true">剣道</span>
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">二</span>
+          <span class="sec-en">FEATURES</span>
+          <h2 class="sec-title" data-i18n="featuresTitle">教室の特徴</h2>
+          <svg class="brush" viewBox="0 0 220 14" aria-hidden="true"><path d="M2 9 C 60 3, 140 4, 218 7" /></svg>
+        </header>
+        <ul class="feature-list">
+          <li class="feature">
+            <span class="feature-no">01</span>
+            <span class="feature-name" data-i18n="badge1">初心者歓迎</span>
           </li>
-          <li data-i18n="contactAddressBlock">
-            〒558-0045<br>
-            大阪市住吉区住吉2-9-89
+          <li class="feature">
+            <span class="feature-no">02</span>
+            <span class="feature-name" data-i18n="badge2">幅広い年代が参加</span>
           </li>
-          <li>
-            <strong>Tel</strong>：06-6678-2422
-          </li>
-          <li>
-            <strong data-i18n="emailLabel">メール</strong>：info@sumiyoshibudokan.com
-          </li>
-          <li>
-            <strong data-i18n="officialSiteLabel">公式HP</strong>：<a href="https://sumiyoshibudokan.com/" target="_blank" rel="noopener">https://sumiyoshibudokan.com/</a>
-          </li>
-          <li>
-            <strong data-i18n="hoursLabel">営業時間</strong><br>
-            <span data-i18n="hoursText">9:00〜20:00（月〜土）<br>
-            9:00〜17:00（日・祝）<br>
-            毎週火曜日休館日</span>
+          <li class="feature">
+            <span class="feature-no">03</span>
+            <span class="feature-name" data-i18n="badge3">再開の方も歓迎</span>
           </li>
         </ul>
-        <div class="contact-related-link">
-          <a href="../naginata/index.html" class="btn ghost" data-i18n="relatedLink">子供と大人のなぎなた教室はこちら</a>
-        </div>
-        <p class="scene-copyright">
-          &copy; <span data-year></span> <span data-i18n="footerText">住吉武道館 大人の剣道教室. All rights reserved.</span>
-        </p>
+        <p class="feature-lead" data-i18n="featuresLead">それぞれの経験や状態に応じて、内容を調整しながら指導を行います。<br>初めての方も、安心してご参加いただけます。</p>
       </div>
     </section>
 
+    <section id="schedule" class="section schedule">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">三</span>
+          <span class="sec-en">SCHEDULE</span>
+          <h2 class="sec-title" data-i18n="scheduleTitle">稽古日時・場所</h2>
+          <svg class="brush" viewBox="0 0 220 14" aria-hidden="true"><path d="M2 9 C 60 3, 140 4, 218 7" /></svg>
+        </header>
+        <div class="schedule-grid">
+          <div class="time-card" data-start="11:30" data-end="13:00">
+            <div class="dial" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <circle class="dial-face" cx="100" cy="100" r="88" />
+                <g class="dial-ticks"></g>
+                <path class="dial-arc" d="" />
+                <text class="dial-day" x="100" y="100" data-i18n="dialDay">土</text>
+                <text class="dial-sub" x="100" y="128">SATURDAY</text>
+              </svg>
+            </div>
+            <div class="time-body">
+              <p class="time-big"><span>11:30</span><i></i><span>13:00</span></p>
+              <div class="schedule-simple">
+                <p data-i18n="scheduleDate"><strong>日時：</strong>毎週土曜日 11:30〜13:00</p>
+                <p data-i18n="schedulePlace"><strong>場所：</strong>住吉武道館　大阪市住吉区住吉2-9-89</p>
+                <p data-i18n="scheduleStation"><strong>最寄駅：</strong>南海本線「住吉大社駅」から徒歩5分</p>
+              </div>
+              <a class="btn line small" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%8F%E5%90%89%E6%AD%A6%E9%81%93%E9%A4%A8%20%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E4%BD%8F%E5%90%892-9-89" target="_blank" rel="noopener"><span data-i18n="mapLink">地図で場所を見る</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+          <div class="belongings-section">
+            <h3 class="belongings-title" data-i18n="belongingsTitle">持ち物</h3>
+            <ul class="belongings-list">
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10l8 4 4-4 4 4 8-4-4 22H12z" /></svg><span data-i18n="belonging1">剣道着・袴（お持ちの方）</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 6h10v5l3 4v19H12V15l3-4z" /><path d="M12 22h16" /></svg><span data-i18n="belonging2">飲み物、タオル</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 7l-8 6 4 6 3-2v17h14V17l3 2 4-6-8-6c-1 3-3 4-6 4s-5-1-6-4z" /></svg><span data-i18n="belonging3">替えのTシャツ（必要に応じて）</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 14c0-5 4-8 10-8s10 3 10 8v8c0 7-4 12-10 12s-10-5-10-12z" /><path d="M10 16h20M10 22h20M10 28h20M20 6v28" /></svg><span data-i18n="belonging4">防具一式（お持ちの方のみ）</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section pricing">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">四</span>
+          <span class="sec-en">FEES</span>
+          <h2 class="sec-title" data-i18n="pricingTitle">料金のご案内</h2>
+          <svg class="brush" viewBox="0 0 220 14" aria-hidden="true"><path d="M2 9 C 60 3, 140 4, 218 7" /></svg>
+        </header>
+        <div class="price-card">
+          <p class="price-figure" aria-hidden="true"><span class="price-label" data-i18n="priceLabel">月額</span><span class="price-num">4,400</span><span class="price-unit" data-i18n="priceUnit">円</span></p>
+          <div class="price-text">
+            <p class="price-lead" data-i18n="pricingLead">月額4,400円（税込）</p>
+            <p class="price-note" data-i18n="pricingNote">※入会金、保険料、防具購入の目安などは、お問い合わせ時にご案内いたします。</p>
+            <a href="#contact" class="btn primary small price-cta"><span data-i18n="ctaAsk">料金について問い合わせる</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no" aria-hidden="true">五</span>
+          <span class="sec-en">CONTACT</span>
+          <h2 class="sec-title" data-i18n="contactTitle">体験・お問い合わせ</h2>
+          <svg class="brush" viewBox="0 0 220 14" aria-hidden="true"><path d="M2 9 C 60 3, 140 4, 218 7" /></svg>
+        </header>
+        <p class="contact-lead" data-i18n="contactLead">見学・体験のお申し込みやご質問は、下記よりお気軽にご連絡ください。</p>
+        <div class="contact-grid">
+          <a class="contact-big tel" href="tel:0666782422">
+            <span class="cb-label"><span data-i18n="telLabel">お電話</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            <span class="cb-value">06-6678-2422</span>
+          </a>
+          <a class="contact-big mail" href="mailto:info@sumiyoshibudokan.com">
+            <span class="cb-label"><span data-i18n="emailLabel">メール</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            <span class="cb-value">info@sumiyoshibudokan.com</span>
+          </a>
+          <dl class="contact-info">
+            <div><dt data-i18n="contactName">住吉武道館</dt><dd data-i18n="contactAddressBlock">〒558-0045<br>大阪市住吉区住吉2-9-89</dd></div>
+            <div><dt data-i18n="hoursLabel">営業時間</dt><dd data-i18n="hoursText">9:00〜20:00（月〜土）<br>9:00〜17:00（日・祝）<br>毎週火曜日休館日</dd></div>
+            <div><dt data-i18n="officialSiteLabel">公式HP</dt><dd><a href="https://sumiyoshibudokan.com/" target="_blank" rel="noopener">https://sumiyoshibudokan.com/</a></dd></div>
+          </dl>
+        </div>
+
+        <a href="../naginata/" class="sibling">
+          <span class="sibling-photo"><img src="sibling-900.webp" width="900" height="596" alt="" loading="lazy"></span>
+          <span class="sibling-text">
+            <span class="sibling-kicker" data-i18n="siblingKicker">同じ住吉武道館で</span>
+            <span class="sibling-title" data-i18n="relatedLink">子供と大人のなぎなた教室はこちら</span>
+            <span class="sibling-meta" data-i18n="siblingMeta">毎週土曜日 13:00〜15:00</span>
+          </span>
+          <svg class="sibling-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="logo footer-logo" aria-label="住吉武道館">
-        <span class="logo-main" data-i18n="logoMain">住吉武道館</span>
-        <span class="logo-sub">SUMIYOSHI BUDOKAN</span>
-      </div>
-      <p>
-        &copy; <span id="year" data-year></span> <span data-i18n="footerText">住吉武道館 大人の剣道教室. All rights
-        reserved.</span>
-      </p>
+    <div class="wrap footer-inner">
+      <img src="logo-ink.webp" width="900" height="229" alt="住吉武道館 SUMIYOSHI BUDOKAN" class="footer-logo" loading="lazy">
+      <p class="footer-copy">&copy; <span data-year></span> <span data-i18n="footerText">住吉武道館 大人の剣道教室. All rights reserved.</span></p>
     </div>
   </footer>
 
-  <script src="script.js?v=20260506au"></script>
+  <nav class="dock" aria-label="すぐに連絡">
+    <a href="tel:0666782422" class="dock-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 4l1.4 4-2 1.6a12 12 0 0 0 6 6l1.6-2 4 1.4.5 2.4c.1.9-.6 1.6-1.5 1.6A16.5 16.5 0 0 1 3 5c0-.9.7-1.6 1.6-1.5z"/></svg><span data-i18n="dockTel">電話する</span></a>
+    <a href="#contact" class="dock-btn primary"><span data-i18n="dockTrial">見学・体験</span></a>
+  </nav>
+
+  <script src="script.js?v=20261213c"></script>
 </body>
 
 </html>
